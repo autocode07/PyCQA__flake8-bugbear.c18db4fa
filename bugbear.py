@@ -293,8 +293,8 @@ class BugBearVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_ClassDef(self, node):
-        self.check_for_b903(node)
-        self.generic_visit(node)
+        """TODO: Implement this function"""
+        pass
 
     def visit_Try(self, node):
         self.check_for_b012(node)
