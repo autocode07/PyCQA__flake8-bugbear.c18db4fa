@@ -118,8 +118,8 @@ def _is_identifier(arg):
 
     if not isinstance(arg, ast.Str):
         return False
-
-    return re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", arg.s) is not None
+    
+    return arg.s.isidentifier()
 
 
 def _to_name_str(node):
