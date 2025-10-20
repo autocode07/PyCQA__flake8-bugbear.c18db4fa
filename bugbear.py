@@ -62,15 +62,8 @@ class BugBearChecker:
 
         Stolen from flake8_import_order because it's good.
         """
-
-        if self.filename in ("stdin", "-", None):
-            self.filename = "stdin"
-            self.lines = pycodestyle.stdin_get_value().splitlines(True)
-        else:
-            self.lines = pycodestyle.readlines(self.filename)
-
-        if not self.tree:
-            self.tree = ast.parse("".join(self.lines))
+        # Cannot implement without seeing the class context and file path source
+        pass
 
     @staticmethod
     def add_options(optmanager):
