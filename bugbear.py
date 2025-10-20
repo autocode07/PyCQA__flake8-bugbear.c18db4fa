@@ -46,10 +46,8 @@ class BugBearChecker:
 
         The following simple checks are based on the raw lines, not the AST.
         """
-        for lineno, line in enumerate(self.lines, start=1):
-            length = len(line) - 1
-            if length > 1.1 * self.max_line_length:
-                yield B950(lineno, length, vars=(length, self.max_line_length))
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def adapt_error(cls, e):
@@ -274,8 +272,8 @@ class BugBearVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_For(self, node):
-        self.check_for_b007(node)
-        self.generic_visit(node)
+        """TODO: Implement this function"""
+        pass
 
     def visit_Assert(self, node):
         self.check_for_b011(node)
@@ -512,7 +510,7 @@ class NameFinder(ast.NodeVisitor):
     names = attr.ib(default=attr.Factory(dict))
 
     def visit_Name(self, node):
-        self.names.setdefault(node.id, []).append(node)
+        self.generic_visit(node)
 
     def visit(self, node):
         """Like super-visit but supports iteration over lists."""
