@@ -278,8 +278,8 @@ class BugBearVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Assert(self, node):
-        self.check_for_b011(node)
-        self.generic_visit(node)
+        """TODO: Implement this function"""
+        pass
 
     def visit_AsyncFunctionDef(self, node):
         self.check_for_b902(node)
