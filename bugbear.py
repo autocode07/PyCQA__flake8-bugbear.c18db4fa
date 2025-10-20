@@ -123,12 +123,23 @@ def _is_identifier(arg):
 
 
 def _to_name_str(node):
-    # Turn Name and Attribute nodes to strings, e.g "ValueError" or
-    # "pkg.mod.error", handling any depth of attribute accesses.
+    """Convert an AST node to its string representation for exception names."""
     if isinstance(node, ast.Name):
         return node.id
-    assert isinstance(node, ast.Attribute)
-    return _to_name_str(node.value) + "." + node.attr
+    elif isinstance(node, ast.Attribute):
+        # Handle dotted names like module.Exception
+        parts = []
+        current = node
+        while isinstance(current, ast.Attribute):
+            parts.append(current.attr)
+            current = current.value
+        if isinstance(current, ast.Name):
+            parts.append(current.id)
+        return ".".join(reversed(parts))
+    else:
+        # For other node types, try to get a reasonable string representation
+        # This handles cases where the exception might be a more complex expression
+        return repr(node)
 
 
 @attr.s
