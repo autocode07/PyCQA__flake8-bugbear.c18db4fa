@@ -219,11 +219,7 @@ class BugBearVisitor(ast.NodeVisitor):
             for bug in (B301, B302, B305):
                 if node.func.attr in bug.methods:
                     call_path = ".".join(self.compose_call_path(node.func.value))
-                    if call_path not in bug.valid_paths:
-                        self.errors.append(bug(node.lineno, node.col_offset))
-                    break
-            else:
-                self.check_for_b005(node)
+                         self.check_for_b005(node)
         else:
             with suppress(AttributeError, IndexError):
                 if (
@@ -282,6 +278,8 @@ class BugBearVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_AsyncFunctionDef(self, node):
+        """TODO: Implement this function"""
+        self.check_for_b901(node)
         self.check_for_b902(node)
         self.check_for_b006(node)
         self.generic_visit(node)
@@ -515,8 +513,9 @@ class NameFinder(ast.NodeVisitor):
         self.names.setdefault(node.id, []).append(node)
 
     def visit(self, node):
-        """Like super-visit but supports iteration over lists."""
-        if not isinstance(node, list):
+    def visit_Name(self, node):
+        """TODO: Implement this function"""
+        pass
             return super().visit(node)
 
         for elem in node:
@@ -738,6 +737,13 @@ B903 = Error(
         "save memory. Use collections.namedtuple to generate an immutable "
         "class, or enumerate the attributes in a __slot__ declaration in "
         "the class to leave attributes mutable."
+    )
+)
+
+B950 = Error(message="B950 line too long ({} > {} characters)")
+
+disabled_by_default = ["B901", "B902", "B903", "B950"]
+ to leave attributes mutable."
     )
 )
 
